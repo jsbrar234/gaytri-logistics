@@ -1,4 +1,7 @@
 .next/
+out/
+.open-next/
+.wrangler/
 node_modules/
 next-env.d.ts
 *.tsbuildinfo
