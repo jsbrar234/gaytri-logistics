@@ -1,0 +1,105 @@
+.guide {
+  background: #f2f7fc;
+}
+.options {
+  display: grid;
+  gap: 12px;
+}
+.options button {
+  padding: 16px 20px;
+  background: white;
+  border: 1px solid #cddceb;
+  border-radius: 10px;
+  color: var(--ink);
+  font-weight: 700;
+  justify-content: space-between;
+  text-align: left;
+}
+.options button:hover {
+  border-color: var(--blue);
+}
+.options button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+}
+.result {
+  background: var(--ink);
+  color: white;
+  border-radius: 18px;
+  padding: clamp(25px, 4vw, 54px);
+}
+.result h3 {
+  font-size: clamp(26px, 2.3vw, 34px);
+  margin-top: 0;
+}
+.guide .result p {
+  color: #dceaff;
+  margin-bottom: 26px;
+}
+.result a {
+  padding: 14px 0;
+  border-top: 1px solid #ffffff40;
+  justify-content: space-between;
+  font-weight: 700;
+}
+.result svg {
+  color: var(--orange);
+}
+.result a:hover,
+.more:hover {
+  text-decoration: underline;
+}
+.more {
+  color: var(--blue);
+  font-weight: 800;
+  margin-top: 24px;
+}
+.checklist ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.checklist li {
+  display: flex;
+  gap: 16px;
+}
+.checklist li + li {
+  margin-top: 26px;
+}
+.checklist svg,
+.faq svg {
+  color: var(--blue);
+}
+.checklist h3 {
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+.faq {
+  border-top: 1px solid #dce5ef;
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 22px 0;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq details {
+  border-bottom: 1px solid #dce5ef;
+}
+.faq details p {
+  max-width: 76ch;
+  padding-bottom: 24px;
+}
+.faq details[open] svg {
+  transform: rotate(180deg);
+}
+.faq :global(.prompt) {
+  margin-top: 54px;
+}

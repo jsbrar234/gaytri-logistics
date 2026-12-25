@@ -1,0 +1,101 @@
+import Testimonials from "../components/Testimonials";
+import Clients from "../components/Clients";
+import WhyUs from "../components/WhyUs";
+import Image from "next/image";
+import Link from "next/link";
+import { Phone, ArrowRight } from "lucide-react";
+import { call } from "../components/business";
+import { ServiceCards } from "../components/Services";
+export default function Home() {
+  return (
+    <>
+      <section className="hero">
+        <Image
+          src="/heroes/home.webp"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 650px) 160vw, 100vw"
+          unoptimized
+        />
+        <div className="wrap">
+          <div className="eyebrow">Gaytri Logistics</div>
+          <h1>
+            Carrying &amp;
+            <br />
+            <span>Forwarding</span>
+          </h1>
+          <p>
+            Your C&amp;F partner in Hisar for ongoing stock management, order
+            fulfilment and dealer distribution across India.
+          </p>
+          <div className="actions">
+            <Link className="button" href="/services">
+              Explore Services <ArrowRight />
+            </Link>
+            <a className="button outline" href={call}>
+              <Phone /> Call Us
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="about" aria-labelledby="about-title">
+        <div className="wrap split section">
+          <Image
+            src="/warehouse.png"
+            width={1448}
+            height={1086}
+            sizes="(max-width: 860px) 91vw, 42vw"
+            alt="Warehouse worker checking stock in a pallet aisle"
+          />
+          <div>
+            <div className="eyebrow">About us</div>
+            <h2 id="about-title">Gaytri Logistics</h2>
+            <p>
+              Based in Hisar, Haryana, Gaytri Logistics helps businesses get
+              goods from their suppliers to distributors and retailers across
+              India.
+            </p>
+            <p>
+              As your carrying and forwarding agent, we receive and check
+              incoming stock, store it until you need it, and prepare each order
+              for dispatch.
+            </p>
+            <Link className="button" href="/about">
+              More About Us <ArrowRight />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section id="services" className="wrap section">
+        <div className="eyebrow">What we do</div>
+        <h2>Our Services</h2>
+        <ServiceCards />
+      </section>
+      <section
+        id="get-started"
+        className="home-cta"
+        aria-labelledby="cta-title"
+      >
+        <div className="wrap">
+          <h2 id="cta-title">Looking for a C&amp;F partner?</h2>
+          <p>
+            Tell us about your products, monthly volumes and dealer network.
+            We’ll discuss how to manage your ongoing distribution from Hisar.
+          </p>
+          <div className="actions">
+            <Link className="button" href="/get-a-quote">
+              C&amp;F Enquiry <ArrowRight />
+            </Link>
+            <a className="button outline" href={call}>
+              <Phone /> Call Us
+            </a>
+          </div>
+        </div>
+      </section>
+      <WhyUs />
+      <Clients />
+      <Testimonials />
+    </>
+  );
+}

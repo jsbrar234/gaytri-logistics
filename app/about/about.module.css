@@ -1,0 +1,133 @@
+.intro p + p {
+  margin-top: 18px;
+}
+.partners {
+  background: #f2f7fc;
+}
+.partners article {
+  background: white;
+}
+.process {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(36px, 8vw, 130px);
+}
+.process a,
+.office a:last-child {
+  color: var(--blue);
+  font-weight: 800;
+  width: fit-content;
+}
+.process a {
+  margin-top: 24px;
+}
+.process a:hover,
+.office a:last-child:hover {
+  text-decoration: underline;
+}
+.process ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.process li {
+  display: flex;
+  gap: 20px;
+  position: relative;
+}
+.process li:not(:last-child) {
+  padding-bottom: 34px;
+}
+.process li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 48px;
+  bottom: 0;
+  border-left: 2px dashed #bcd5ed;
+}
+.process span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  font-weight: 800;
+}
+.process h3 {
+  margin: 8px 0 10px;
+}
+.location {
+  background: linear-gradient(115deg, var(--blue), #07386c);
+  color: white;
+  padding-block: clamp(48px, 5vw, 80px);
+}
+.location :global(.eyebrow) {
+  color: white;
+}
+.office {
+  background: white;
+  color: var(--ink);
+  border-radius: 16px;
+  padding: clamp(24px, 3vw, 44px);
+}
+.office > svg {
+  color: var(--orange);
+}
+.office address {
+  font-style: normal;
+  max-width: 34ch;
+}
+.office :global(.actions) {
+  flex-wrap: wrap;
+  gap: 22px;
+}
+@media (max-width: 860px) {
+  .process {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+.mission {
+  background: var(--ink);
+  color: white;
+}
+.mission :global(.eyebrow),
+.mission p {
+  color: white;
+}
+.mission h2 {
+  margin-bottom: 0;
+  text-wrap: balance;
+}
+.mission p + p {
+  margin-top: 18px;
+}
+.questions details {
+  border-bottom: 1px solid #dce6f2;
+}
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 800;
+}
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+.questions summary svg {
+  color: var(--blue);
+}
+.questions details[open] svg {
+  transform: rotate(180deg);
+}
+.questions p {
+  padding-bottom: 22px;
+}

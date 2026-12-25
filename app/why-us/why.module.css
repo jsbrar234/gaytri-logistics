@@ -1,0 +1,88 @@
+.checks {
+  background: var(--ink);
+  color: white;
+}
+.checks p,
+.checks :global(.eyebrow) {
+  color: #dbeafe;
+}
+.checks ul,
+.start ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.checks li {
+  display: flex;
+  gap: 20px;
+}
+.checks li + li {
+  border-top: 1px solid #ffffff30;
+  margin-top: 24px;
+  padding-top: 24px;
+}
+.checks svg {
+  color: var(--orange);
+}
+.checks h3 {
+  margin: 0 0 10px;
+  font-size: 21px;
+}
+.checks a:hover {
+  text-decoration: underline;
+}
+.changes {
+  align-items: start;
+}
+.changes details {
+  border-bottom: 1px solid #dae3ee;
+}
+.changes summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 800;
+  padding: 20px 0;
+}
+.changes summary::-webkit-details-marker {
+  display: none;
+}
+.changes details[open] summary {
+  color: var(--blue);
+}
+.changes details[open] svg {
+  transform: rotate(180deg);
+}
+.changes details p {
+  padding-bottom: 22px;
+}
+.start {
+  background: #f2f7fc;
+}
+.start ol {
+  margin-top: 38px;
+  counter-reset: step;
+}
+.start li {
+  counter-increment: step;
+}
+.start li::before {
+  content: counter(step, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  font-weight: 800;
+}
+.start h3 {
+  font-size: 22px;
+}
+.actions {
+  flex-wrap: wrap;
+}
