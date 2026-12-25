@@ -14,7 +14,6 @@ export default function Clients() {
     <section id="clients" aria-labelledby="clients-title">
       <div className="wrap section">
         <h2 id="clients-title">Our Clients</h2>
-        <p>Sample logos for preview only. All client names are fictional.</p>
         <ul>
           {sampleClients.map(([name, division, Icon, color]) => (
             <li key={name}>

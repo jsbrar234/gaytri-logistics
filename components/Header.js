@@ -31,8 +31,22 @@ export default function Header() {
       <header onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
         <div className="wrap row">
           <Link className="brand" href="/" onClick={() => setOpen(false)}>
+            {/* Fade the pale JPEG background using only alpha, keeping the original RGB channels. */}
+            <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+              <defs>
+                <filter id="navbar-logo-alpha" colorInterpolationFilters="sRGB">
+                  <feColorMatrix type="matrix" values="
+                    1  0 0 0 0
+                    0  1 0 0 0
+                    0  0 1 0 0
+                    0 -4 0 0 3.5
+                  " />
+                </filter>
+              </defs>
+            </svg>
             <Image
               src="/logo.jpeg"
+              unoptimized
               width={196}
               height={196}
               alt="Gaytri Logistics"

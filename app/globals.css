@@ -95,7 +95,7 @@ header .row {
   flex: none;
   transform: translateY(6px);
   clip-path: polygon(12% 23%, 88% 23%, 88% 62%, 52% 62%, 52% 69%, 12% 69%);
-  filter: contrast(1.07);
+  filter: url("#navbar-logo-alpha");
 }
 nav {
   gap: clamp(22px, 3vw, 48px);
@@ -648,9 +648,6 @@ html {
   height: 3px;
   background: var(--orange);
   margin: 18px auto;
-}
-#clients p {
-  font-size: 14px;
 }
 #clients ul {
   display: grid;
