@@ -98,7 +98,7 @@ header .row {
   filter: url("#navbar-logo-alpha");
 }
 nav {
-  gap: clamp(22px, 3vw, 48px);
+  gap: clamp(14px, 2vw, 36px);
   font-size: 15px;
   font-weight: 750;
 }
@@ -359,6 +359,11 @@ textarea {
 }
 #contact button svg {
   color: inherit;
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  header .wrap { width: 95%; }
+  header .button { padding-inline: 12px; }
+  header nav { gap: 12px; font-size: 14px; }
 }
 @media (max-width: 1000px) {
   .wrap {
@@ -685,10 +690,14 @@ html {
   background: #f2f7fc;
   text-align: center;
 }
+#clients h1 {
+  font-size: clamp(36px, 4vw, 54px);
+  margin: 0;
+}
 #clients h2 {
   margin: 0 0 14px;
 }
-#clients h2::after {
+#clients-title::after {
   content: "";
   display: block;
   width: 52px;

@@ -1,0 +1,65 @@
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: 38px;
+}
+.stages > div {
+  border-top: 2px solid #dce5ef;
+  padding-top: 24px;
+}
+.stages > div > svg {
+  color: var(--blue);
+}
+.stages h3 {
+  font-size: 22px;
+  margin: 14px 0 8px;
+}
+.stages a,
+.faq a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+.stages a:hover,
+.faq a:hover {
+  text-decoration: underline;
+}
+.faq {
+  background: #f2f7fc;
+}
+.faq > div {
+  align-items: start;
+  row-gap: 32px;
+}
+.faq a,
+.faq summary svg {
+  color: var(--blue);
+}
+.faq details {
+  border-bottom: 1px solid #ccdbea;
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  font-weight: 800;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq details[open] svg {
+  transform: rotate(180deg);
+}
+.faq details p {
+  margin: 0 0 20px;
+}
+@media (max-width: 860px) {
+  .stages {
+    grid-template-columns: 1fr;
+  }
+}

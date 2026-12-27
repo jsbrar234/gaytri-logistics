@@ -28,10 +28,6 @@ const questions = [
     "We review average stock levels, product range, monthly orders, distribution areas and reporting needs before preparing a proposal.",
   ],
   [
-    "Can I book a one-time delivery?",
-    "No. We coordinate transport only as part of ongoing carrying and forwarding arrangements for businesses.",
-  ],
-  [
     "What if my stock arrives before my dealers are ready?",
     "We can discuss holding the goods in Hisar and releasing them in batches. Share the expected arrival date, storage volume and a provisional dispatch schedule.",
   ],

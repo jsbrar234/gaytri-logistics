@@ -134,7 +134,7 @@ export const details = {
   transportation: {
     heading: "Transport within your C&F arrangement",
     intro:
-      "Our Hisar team coordinates transport for stock we manage on behalf of businesses. We plan recurring dispatches around dealer orders and stock availability. We do not accept one-time transport bookings.",
+      "Our Hisar team coordinates transport for stock we manage on behalf of businesses. We plan recurring dispatches around dealer orders and stock availability.",
     focus: "Planning your distribution routes",
     points: [
       [
@@ -161,10 +161,6 @@ export const details = {
       ["Seasonal increase", "Expected extra stock and dispatch days"],
     ],
     faq: [
-      [
-        "Can I book a truck for a single trip?",
-        "No. Transport coordination is part of an ongoing carrying and forwarding arrangement with your business.",
-      ],
       [
         "How do we add a new dealer?",
         "Share the branch address, receiving contact and expected order frequency. We’ll review how the new stop fits your dispatch schedule.",

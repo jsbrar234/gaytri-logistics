@@ -59,10 +59,6 @@ const stages = [
 
 const questions = [
   [
-    "Can I book a one-time transport service?",
-    "No. Our team coordinates transport as part of ongoing carrying and forwarding arrangements for businesses.",
-  ],
-  [
     "What if my goods need special handling?",
     "Tell us about packaging, stacking limits, temperature requirements and any loading equipment you need before sending stock. We’ll confirm whether we can meet those requirements for your shipment.",
   ],

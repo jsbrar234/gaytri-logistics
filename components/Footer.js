@@ -17,7 +17,7 @@ const shortcuts = [
   "/about",
   "/services",
   "/why-us",
-  "/#clients",
+  "/our-clients",
   "/contact",
 ];
 
@@ -66,7 +66,7 @@ export default function Footer() {
               {shortcuts.map((href) => (
                 <li key={href}>
                   <Link href={href}>
-                    {href === "/#clients" ? "Our Clients" : links[href]}
+                    {links[href]}
                   </Link>
                 </li>
               ))}

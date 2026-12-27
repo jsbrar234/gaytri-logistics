@@ -10,6 +10,7 @@ export const links = {
   "/services": "Services",
   "/about": "About Us",
   "/why-us": "Why Choose Us",
+  "/our-clients": "Our Clients",
   "/contact": "Contact",
 };
 export const phone = "+91 82951 40029";

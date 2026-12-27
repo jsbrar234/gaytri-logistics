@@ -22,7 +22,6 @@ export default function GetQuote() {
             documentation. Tell us about your business so we can prepare a
             proposal.
           </p>
-          <p>We do not offer one-time transport bookings.</p>
           <h3>Talk to our team</h3>
           <a href={call}>
             <Phone size={20} />

@@ -21,7 +21,7 @@ export default function Contact() {
             <h1>Talk to Suresh Kumar</h1>
             <p>
               We handle ongoing carrying and forwarding arrangements for
-              businesses. We don’t take one-time transport bookings.
+              businesses.
             </p>
             <a href={call}>
               <Phone />

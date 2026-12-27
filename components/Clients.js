@@ -1,19 +1,20 @@
 import Image from "next/image";
 
 const clients = [
-  ["Staragri Seeds Pvt. Ltd.", "staragri.svg"],
-  ["Patil Biotech Pvt. Ltd.", "patil.svg"],
-  ["Siri Seeds India Pvt. Ltd.", "siri.png"],
   ["Rasi Seeds Pvt. Ltd.", "rasi.png"],
   ["Birla Opus", "birla-opus.svg"],
+  ["Staragri Seeds Pvt. Ltd.", "staragri.svg"],
+  ["Patil Biotech Pvt. Ltd.", "patil.svg"],
+  ["Siri Seeds India Pvt. Ltd.", "siri-hd.webp"],
   ["Shri Bioseed Genetics", "bioseed.jpeg"],
 ];
 
-export default function Clients() {
+export default function Clients({ standalone = false }) {
+  const Heading = standalone ? "h1" : "h2";
   return (
     <section id="clients" aria-labelledby="clients-title">
       <div className="wrap section">
-        <h2 id="clients-title">Our Clients</h2>
+        <Heading id="clients-title">Our Clients</Heading>
         <ul>
           {clients.map(([name, logo]) => (
             <li key={name}>
