@@ -1,3 +1,5 @@
+import { serviceSearch } from "../../serviceSearch";
+import { business, origin, pageMetadata, StructuredData } from "../../seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Banner, services, forwarding } from "../../../components/Services";
@@ -22,16 +24,38 @@ async function findService(params) {
 }
 export async function generateMetadata({ params }) {
   const service = await findService(params);
-  return {
-    title: service.title + " | Gaytri Logistics",
-    description: service.text,
-  };
+  return pageMetadata(
+    "/services/" + service.slug,
+    service.title + " in Hisar | Gaytri Logistics",
+    serviceSearch[service.slug].summary,
+    serviceSearch[service.slug].phrases,
+    service.slug,
+  );
 }
 export default async function Detail({ params }) {
   const service = await findService(params);
   const info = details[service.slug];
   return (
     <>
+      <StructuredData data={[
+        {
+          "@type": "Service",
+          name: service.title,
+          description: serviceSearch[service.slug].summary,
+          serviceType: service.title,
+          url: origin + "/services/" + service.slug,
+          provider: business,
+          areaServed: "India",
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: origin + "/" },
+            { "@type": "ListItem", position: 2, name: "Services", item: origin + "/services" },
+            { "@type": "ListItem", position: 3, name: service.title },
+          ],
+        },
+      ]} />
       <Banner image={service.slug} title={service.title}>
         {service.text}
       </Banner>

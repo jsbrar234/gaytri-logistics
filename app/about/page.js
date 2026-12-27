@@ -1,3 +1,4 @@
+import { pageMetadata } from "../seo";
 import { Certification } from "../../components/Certification";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,11 +15,11 @@ import { Banner } from "../../components/Services";
 import { address, map } from "../../components/business";
 import styles from "./about.module.css";
 
-export const metadata = {
-  title: "About Us | Gaytri Logistics",
-  description:
-    "Meet Gaytri Logistics, a carrying and forwarding agency in Hisar, Haryana. Learn how we manage stock, prepare orders and coordinate road transport across India.",
-};
+export const metadata = pageMetadata(
+  "/about",
+  "About Gaytri Logistics | C&F Agency in Hisar",
+  "Meet Gaytri Logistics, a carrying and forwarding agency in Hisar, Haryana. Learn how we manage stock, prepare orders and coordinate road transport across India.",
+);
 
 const partners = [
   [
@@ -90,7 +91,7 @@ export default function About() {
 
       <section className="wrap split section">
         <Image
-          src="/warehouse.png"
+          src="/warehouse.webp"
           width={1448}
           height={1086}
           sizes="(max-width: 860px) 91vw, 43vw"

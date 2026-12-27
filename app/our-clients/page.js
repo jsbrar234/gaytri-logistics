@@ -1,3 +1,4 @@
+import { pageMetadata } from "../seo";
 import { TestimonialGrid } from "../../components/Testimonials";
 import { testimonialDrafts } from "../../components/testimonialDrafts";
 import Link from "next/link";
@@ -49,10 +50,11 @@ const questions = [
   ],
 ];
 
-export const metadata = {
-  title: "Our Clients | Gaytri Logistics",
-  description: "Meet the seed, biotech and paint companies we work with at Gaytri Logistics in Hisar.",
-};
+export const metadata = pageMetadata(
+  "/our-clients",
+  "Our Clients | Gaytri Logistics",
+  "Meet the seed, biotech and paint companies we work with at Gaytri Logistics in Hisar.",
+);
 
 export default function OurClients() {
   return (

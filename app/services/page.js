@@ -1,9 +1,14 @@
+import { pageMetadata } from "../seo";
 import ServiceGuide from "./ServiceGuide";
 import styles from "./services.module.css";
 import { CircleCheck, ChevronDown } from "lucide-react";
 import { Banner, ServiceCards, services } from "../../components/Services";
 import Link from "next/link";
-export const metadata = { title: "Logistics Services | Gaytri Logistics" };
+export const metadata = pageMetadata(
+  "/services",
+  "C&F and Warehousing Services in Hisar | Gaytri Logistics",
+  "Explore storage, inventory tracking, order fulfilment, transport and dispatch documentation for dealer networks served from Hisar, Haryana.",
+);
 const checklist = [
   [
     "Goods and packaging",
@@ -48,7 +53,7 @@ const questions = [
 export default function Services() {
   return (
     <>
-      <Banner image="services" title="Our Services">
+      <Banner image="services" title="Logistics Services in Hisar">
         Our carrying and forwarding services support businesses with ongoing
         storage, stock control and dealer distribution from Hisar.
       </Banner>

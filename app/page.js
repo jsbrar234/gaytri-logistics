@@ -1,3 +1,4 @@
+import { business, origin, pageMetadata, StructuredData } from "./seo";
 import { testimonialDrafts } from "../components/testimonialDrafts";
 import { CertificationBadge } from "../components/Certification";
 import Testimonials from "../components/Testimonials";
@@ -8,9 +9,25 @@ import Link from "next/link";
 import { Phone, ArrowRight } from "lucide-react";
 import { call } from "../components/business";
 import { ServiceCards } from "../components/Services";
+
+export const metadata = pageMetadata(
+  "/",
+  "C&F Agent in Hisar, Haryana | Gaytri Logistics",
+  "Gaytri Logistics provides carrying and forwarding services in Hisar, Haryana, from warehousing and inventory management to dealer dispatch across India.",
+);
+
 export default function Home() {
   return (
     <>
+      <StructuredData data={[
+        business,
+        {
+          "@type": "WebSite",
+          name: business.name,
+          url: origin + "/",
+          publisher: { "@id": business["@id"] },
+        },
+      ]} />
       <section className="hero">
         <Image
           src="/heroes/home.webp"
@@ -28,7 +45,7 @@ export default function Home() {
             <span>Forwarding</span>
           </h1>
           <p>
-            Your C&amp;F partner in Hisar for ongoing stock management, order
+            Your C&amp;F agent in Hisar, Haryana, for warehousing, order
             fulfilment and dealer distribution across India.
           </p>
           <div className="actions">
@@ -44,7 +61,7 @@ export default function Home() {
       <section id="about" aria-labelledby="about-title">
         <div className="wrap split section">
           <Image
-            src="/warehouse.png"
+            src="/warehouse.webp"
             width={1448}
             height={1086}
             sizes="(max-width: 860px) 91vw, 42vw"
@@ -59,7 +76,7 @@ export default function Home() {
               India.
             </p>
             <p>
-              As your carrying and forwarding agent, we receive and check
+              As your <Link href="/services/carrying-forwarding">carrying and forwarding agent</Link>, we receive and check
               incoming stock, store it until you need it, and prepare each order
               for dispatch.
             </p>
@@ -72,7 +89,7 @@ export default function Home() {
       </section>
       <section id="services" className="wrap section">
         <div className="eyebrow">What we do</div>
-        <h2>Our Services</h2>
+        <h2>Our C&amp;F Services in Hisar</h2>
         <ServiceCards />
       </section>
       <section className="wrap section pickup-gallery" aria-label="Pickup truck photos">

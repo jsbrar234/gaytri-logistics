@@ -1,3 +1,4 @@
+import { pageMetadata } from "../seo";
 import { Banner } from "../../components/Services";
 import Link from "next/link";
 import {
@@ -14,11 +15,11 @@ import {
 import { call, phone } from "../../components/business";
 import styles from "./why.module.css";
 
-export const metadata = {
-  title: "Why Choose Us | Gaytri Logistics",
-  description:
-    "See how our Hisar team coordinates stock checks, order changes, documentation and transport for dealers across India.",
-};
+export const metadata = pageMetadata(
+  "/why-us",
+  "Why Choose Gaytri Logistics for C&F in Hisar",
+  "See how our Hisar team coordinates stock checks, order changes, documentation and transport for dealers across India.",
+);
 
 const checks = [
   [

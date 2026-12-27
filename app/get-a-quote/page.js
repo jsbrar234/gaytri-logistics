@@ -1,13 +1,14 @@
+import { pageMetadata } from "../seo";
 import { Phone } from "lucide-react";
 import { call, phone } from "../../components/business";
 import { QuoteForm } from "../../components/Forms";
 import styles from "../../components/forms.module.css";
 
-export const metadata = {
-  title: "C&F Partnership Enquiry | Gaytri Logistics",
-  description:
-    "Discuss ongoing carrying and forwarding support for your business with Gaytri Logistics in Hisar.",
-};
+export const metadata = pageMetadata(
+  "/get-a-quote",
+  "Request a C&F Quote in Hisar | Gaytri Logistics",
+  "Discuss ongoing carrying and forwarding support for your business with Gaytri Logistics in Hisar.",
+);
 
 export default function GetQuote() {
   return (

@@ -1,3 +1,4 @@
+import { pageMetadata } from "../seo";
 import { Mail, Phone, MapPin, ArrowUpRight, MessageCircle } from "lucide-react";
 import { EnquiryForm } from "../../components/Forms";
 import Link from "next/link";
@@ -10,7 +11,11 @@ import {
   phone,
   whatsapp,
 } from "../../components/business";
-export const metadata = { title: "Contact Us | Gaytri Logistics" };
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact Our Hisar Office | Gaytri Logistics",
+  "Contact Gaytri Logistics in Hisar, Haryana, for carrying and forwarding enquiries. Find our office address, phone number, email and directions.",
+);
 export default function Contact() {
   return (
     <>
@@ -18,10 +23,10 @@ export default function Contact() {
         <div className="wrap split section">
           <div>
             <div className="eyebrow">Contact us</div>
-            <h1>Talk to Suresh Kumar</h1>
+            <h1>Contact Gaytri Logistics in Hisar</h1>
             <p>
-              We handle ongoing carrying and forwarding arrangements for
-              businesses.
+              Talk to Suresh Kumar about warehousing, dealer orders and
+              carrying and forwarding services for your business.
             </p>
             <a href={call}>
               <Phone />

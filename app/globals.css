@@ -1054,3 +1054,10 @@ footer .footer-brand:hover {
     }
   }
 }
+
+#about p a {
+  display: inline;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
