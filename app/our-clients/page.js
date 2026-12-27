@@ -1,3 +1,5 @@
+import { TestimonialGrid } from "../../components/Testimonials";
+import { testimonialDrafts } from "../../components/testimonialDrafts";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Warehouse, PackageCheck, Truck } from "lucide-react";
 import Clients from "../../components/Clients";
@@ -33,6 +35,18 @@ const questions = [
     "What if a dealer changes an order?",
     "Contact us with the order reference and the revised quantities or delivery details. We’ll check whether the goods have left the warehouse and confirm what can still be changed.",
   ],
+  [
+    "Can we start with a small group of dealers?",
+    "Share the locations, expected order volumes and receiving hours for your first group. We can plan the initial dispatches and discuss when to add more dealers.",
+  ],
+  [
+    "How should we plan for peak season?",
+    "Tell us when demand usually rises, which products sell fastest and how much extra stock you expect. We’ll review storage space and pickup schedules with you before the rush.",
+  ],
+  [
+    "What does your ISO certification cover?",
+    "Our ISO 9001:2015 certificate covers the quality management system for transport and carrying and forwarding services at our Hisar location.",
+  ],
 ];
 
 export const metadata = {
@@ -44,6 +58,9 @@ export default function OurClients() {
   return (
     <>
       <Clients standalone />
+      {process.env.NODE_ENV === "development" && (
+        <TestimonialGrid samples={testimonialDrafts} />
+      )}
       <section className="wrap section">
         <div className="eyebrow">Client services</div>
         <h2>From stock receipt to dealer dispatch</h2>

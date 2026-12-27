@@ -13,6 +13,6 @@ export const links = {
   "/our-clients": "Our Clients",
   "/contact": "Contact",
 };
-export const phone = "+91 82951 40029";
-export const call = "tel:" + phone.replaceAll(" ", "");
+export const phone = "+91-82951-40029";
+export const call = "tel:" + phone.replaceAll("-", "");
 export const whatsapp = "https://wa.me/" + phone.replace(/\D/g, "");

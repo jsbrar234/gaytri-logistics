@@ -35,6 +35,14 @@ export const details = {
         "Do you take goods with special storage requirements?",
         "Tell us about temperature, moisture or stacking restrictions before sending stock. We need to confirm suitability for the specific product.",
       ],
+      [
+        "How do I estimate the storage space I need?",
+        "Measure the outside of a packed carton and count how many cartons you expect to store at peak stock levels. Include pallet dimensions and stacking limits if they apply.",
+      ],
+      [
+        "What should I send before a stock delivery?",
+        "Share the expected arrival date, supplier reference, item list and carton counts. We use these details to check the goods when they arrive.",
+      ],
     ],
     related: ["inventory-management", "order-fulfilment"],
   },
@@ -83,6 +91,14 @@ export const details = {
         "What happens when a count differs from the record?",
         "We check the item code and unit, recount the goods and compare recent receipts and dispatches before discussing any adjustment.",
       ],
+      [
+        "How do we agree on an opening balance?",
+        "Send a dated stock list with item codes, pack sizes and quantities. We compare it with the physical count and review any differences with you.",
+      ],
+      [
+        "How can I check why a stock balance changed?",
+        "Share the item code and date range. We can compare the opening quantity with receipts and dispatches to trace the change.",
+      ],
     ],
     related: ["warehousing", "billing-documentation"],
   },
@@ -128,6 +144,14 @@ export const details = {
         "Can several orders travel in one vehicle?",
         "Orders going in the same direction may be grouped for dispatch. Each destination still needs its own package count and delivery reference.",
       ],
+      [
+        "What details should a release order include?",
+        "Include an order reference, dealer name, item codes, pack sizes and quantities. Specify whether each quantity refers to individual units or full cartons.",
+      ],
+      [
+        "What happens if only part of an order is in stock?",
+        "We confirm the available quantity with you. You decide whether to release that portion or wait until the remaining stock arrives.",
+      ],
     ],
     related: ["distribution-dispatch", "billing-documentation"],
   },
@@ -168,6 +192,18 @@ export const details = {
       [
         "Can dispatch volumes vary?",
         "Yes. Share likely peaks in advance so we can review stock availability and transport requirements before your next release.",
+      ],
+      [
+        "How do you choose a vehicle for a load?",
+        "We review the packed dimensions, total weight and stacking restrictions. Access at the delivery point also affects which vehicle can reach the dealer.",
+      ],
+      [
+        "What if a dealer has limited unloading space?",
+        "Tell us about narrow entrances, vehicle size limits and unloading arrangements before pickup. We’ll review access with the transporter.",
+      ],
+      [
+        "Can we request a specific delivery window?",
+        "Share the preferred date, receiving hours and a contact number. We’ll check the route and vehicle availability before confirming a timing with you.",
       ],
     ],
     related: ["distribution-dispatch", "carrying-forwarding"],
@@ -215,6 +251,14 @@ export const details = {
         "How do I identify a particular consignment?",
         "Keep the dispatch reference, destination and date. Together they identify the package group and the relevant transport record.",
       ],
+      [
+        "How do you plan the order of stops?",
+        "We group approved orders by destination, then compare travel distances and receiving hours to plan which dealer to visit first.",
+      ],
+      [
+        "What happens if a branch cannot receive its order?",
+        "We check the next available receiving time with the branch and review options with the transporter. We discuss any extra cost with you before changing the plan.",
+      ],
     ],
     related: ["transportation", "order-fulfilment"],
   },
@@ -260,6 +304,14 @@ export const details = {
       [
         "What details help with a past invoice query?",
         "Send the invoice number, order reference, dispatch date and destination. Identify the specific product or quantity you want to check.",
+      ],
+      [
+        "Which documents should go with each dealer order?",
+        "Tell us which invoice, packing list and dealer references the receiving team expects. We agree on the document checklist before dispatch.",
+      ],
+      [
+        "What if the carton count changes after paperwork is prepared?",
+        "Send the revised count and order reference before collection. We compare the paperwork with the packed goods and flag any documents that need correction.",
       ],
     ],
     related: ["inventory-management", "distribution-dispatch"],
@@ -309,6 +361,14 @@ export const details = {
       [
         "Who approves changes to dealer orders?",
         "Tell us who can authorise changes and how they will send revisions. We’ll check amended instructions before releasing goods.",
+      ],
+      [
+        "How do we set a regular dispatch schedule?",
+        "Share your order cut-off times, dealer locations and receiving days. We use these to agree on when orders need approval, packing and collection.",
+      ],
+      [
+        "What do we need to agree on before sending stock?",
+        "Confirm the product list, opening quantities, handling instructions and who can authorise releases. We also agree on how often to review stock and dispatch records.",
       ],
     ],
     related: ["warehousing", "distribution-dispatch"],

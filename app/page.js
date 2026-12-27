@@ -1,3 +1,4 @@
+import { testimonialDrafts } from "../components/testimonialDrafts";
 import { CertificationBadge } from "../components/Certification";
 import Testimonials from "../components/Testimonials";
 import Clients from "../components/Clients";
@@ -116,7 +117,9 @@ export default function Home() {
       </section>
       <WhyUs />
       <Clients />
-      <Testimonials />
+      {process.env.NODE_ENV === "development" && (
+        <Testimonials samples={testimonialDrafts} />
+      )}
     </>
   );
 }

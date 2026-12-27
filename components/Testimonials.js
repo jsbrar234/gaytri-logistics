@@ -1,35 +1,49 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 
-const samples = [
-  {
-    name: "Neha Bansal",
-    role: "Distribution Manager",
-    company: "Grainora Foods",
-    quote:
-      "Two of our distributors changed their orders just before loading. The team in Hisar called to check the revised quantities with me, and both shops got the right cartons.",
-  },
-  {
-    name: "Amit Dahiya",
-    role: "Operations Head",
-    company: "Stackwell Packaging",
-    quote:
-      "I used to spend Monday mornings working out what was still in the warehouse. Now I can see what went out over the weekend before I commit stock to a customer.",
-  },
-  {
-    name: "Kavita Mehta",
-    role: "Accounts Manager",
-    company: "Leafmere Agro",
-    quote:
-      "A dealer queried an invoice from the previous month. I gave Gaytri the dispatch number and they sent me the matching packing list while I was still on the call.",
-  },
-];
+function TestimonialContent({ company, logo, quote }) {
+  return (
+    <>
+      <Quote size={34} aria-hidden="true" />
+      <blockquote>{quote}</blockquote>
+      <figcaption>
+        <Image src={`/clients/${logo}`} alt="" width={76} height={52} />
+        <strong>{company}</strong>
+      </figcaption>
+    </>
+  );
+}
 
-export default function Testimonials() {
+function TestimonialTitle() {
+  return (
+    <>
+      <div className="eyebrow">TESTIMONIALS</div>
+      <h2 id="testimonials-title">What Our Clients Say</h2>
+    </>
+  );
+}
+
+export function TestimonialGrid({ samples }) {
+  return (
+    <section className="wrap section testimonials" aria-labelledby="testimonials-title">
+      <TestimonialTitle />
+      <div className="testimonial-grid">
+        {samples.map((sample) => (
+          <figure key={sample.company}>
+            <TestimonialContent {...sample} />
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function Testimonials({ samples }) {
   // Keep keys continuous across the last-to-first boundary.
-  const [position, setPosition] = useState(1);
+  const [position, setPosition] = useState(0);
   const current =
     ((position % samples.length) + samples.length) % samples.length;
   const start = useRef(null);
@@ -48,8 +62,7 @@ export default function Testimonials() {
         if (event.key === "ArrowRight") move(1);
       }}
     >
-      <div className="eyebrow">Sample testimonials</div>
-      <h2 id="testimonials-title">What Our Clients Say</h2>
+      <TestimonialTitle />
       <div
         className="slides"
         aria-live="polite"
@@ -67,7 +80,7 @@ export default function Testimonials() {
         }}
       >
         {[-2, -1, 0, 1, 2].map((offset) => {
-          const { name, role, company, quote } =
+          const sample =
             samples[(current + offset + samples.length) % samples.length];
           return (
             <figure
@@ -76,12 +89,7 @@ export default function Testimonials() {
               className={offset === 0 ? "is-current" : undefined}
               aria-hidden={offset !== 0}
             >
-              <Quote size={34} aria-hidden="true" />
-              <blockquote>{quote}</blockquote>
-              <figcaption>
-                <strong>{name}</strong>
-                {role} · {company}
-              </figcaption>
+              <TestimonialContent {...sample} />
             </figure>
           );
         })}

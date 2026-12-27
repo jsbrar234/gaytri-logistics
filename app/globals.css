@@ -97,6 +97,16 @@ header .row {
   clip-path: polygon(12% 23%, 88% 23%, 88% 62%, 52% 62%, 52% 69%, 12% 69%);
   filter: url("#navbar-logo-alpha");
 }
+@media (min-width: 861px) {
+  .brand {
+    width: 152px;
+    flex-shrink: 0;
+    height: 94px;
+  }
+  .brand img {
+    transform: translateY(7px);
+  }
+}
 nav {
   gap: clamp(14px, 2vw, 36px);
   font-size: 15px;
@@ -795,14 +805,24 @@ html {
   font-size: clamp(17px, 1.25vw, 20px);
 }
 .testimonials figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin-top: auto;
   padding-top: 20px;
   border-top: 1px solid #8196b24d;
   font-size: 14px;
 }
+.testimonials figcaption img {
+  flex: none;
+  object-fit: contain;
+  padding: 5px;
+  background: white;
+  border-radius: 8px;
+}
 .testimonials strong {
-  display: block;
-  font-size: 18px;
+  font-size: 16px;
+  line-height: 1.35;
 }
 .slide-controls {
   display: flex;
@@ -987,5 +1007,27 @@ footer .footer-brand:hover {
   }
   .footer-grid > div:nth-child(2) li {
     margin: 0;
+  }
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 38px;
+}
+.testimonial-grid figure {
+  grid-area: auto;
+  width: 100%;
+  transform: none;
+}
+@media (max-width: 1050px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
   }
 }

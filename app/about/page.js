@@ -74,6 +74,10 @@ const questions = [
     "How can I check a past dispatch?",
     "Contact us with the invoice or dispatch reference, destination and date. These details help us match the order to its packing list and dispatch record.",
   ],
+  [
+    "Where do you manage stock and dispatches?",
+    "Our team works from Hisar, Haryana. Share your dealer locations and delivery schedule so we can review the routes you need.",
+  ],
 ];
 
 export default function About() {

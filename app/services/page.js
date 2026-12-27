@@ -35,6 +35,14 @@ const questions = [
     "Can you coordinate storage, orders and transport together?",
     "Our carrying and forwarding service brings these activities together. We receive the stock, prepare individual orders and coordinate collection for each destination.",
   ],
+  [
+    "Which service helps me track stock across different pack sizes?",
+    "Inventory management keeps each pack size separate. Give each size its own item code and tell us how many units make up a carton.",
+  ],
+  [
+    "What do you need before the first dispatch?",
+    "Send the release order with item codes, quantities, delivery addresses and receiving contacts. Include any packing instructions and the documents each dealer needs.",
+  ],
 ];
 
 export default function Services() {
