@@ -1,0 +1,93 @@
+.badge,
+.compact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: fit-content;
+  gap: 8px;
+  background: var(--ink);
+  color: white;
+  border: 1px solid #d5ae60;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 20px 0;
+  font-size: 15px;
+}
+.badge svg,
+.compact svg,
+.badge span:last-of-type {
+  color: #ffda85;
+}
+.badge small {
+  display: block;
+  color: #dce5ef;
+  margin-right: 12px;
+}
+.compact {
+  margin: 12px auto 0;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.badge:hover,
+.compact:hover {
+  background: #123968;
+}
+.section {
+  background: #f2f7fc;
+}
+.content {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: clamp(30px, 5vw, 80px);
+}
+.content > a {
+  width: min(100%, 330px);
+  justify-self: center;
+  box-shadow: 0 10px 32px #08244924;
+}
+.content img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.content dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 20px;
+  margin: 22px 0;
+}
+.content dd {
+  margin: 0;
+  font-weight: 800;
+  user-select: all;
+}
+.links,
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.links {
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 24px;
+}
+.links a {
+  font-weight: 800;
+  color: var(--blue);
+}
+.links a:hover {
+  text-decoration: underline;
+}
+.links svg {
+  width: 18px;
+}
+@media (max-width: 760px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+  .content dl {
+    font-size: 14px;
+  }
+}

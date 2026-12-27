@@ -1,3 +1,4 @@
+import { Certification } from "../../components/Certification";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -114,6 +115,7 @@ export default function About() {
         </div>
       </section>
 
+      <Certification />
       <section className={styles.mission}>
         <div className="wrap split section">
           <div>

@@ -1,3 +1,4 @@
+import { CertificationBadge } from "../components/Certification";
 import Testimonials from "../components/Testimonials";
 import Clients from "../components/Clients";
 import WhyUs from "../components/WhyUs";
@@ -61,6 +62,7 @@ export default function Home() {
               incoming stock, store it until you need it, and prepare each order
               for dispatch.
             </p>
+            <CertificationBadge />
             <Link className="button" href="/about">
               More About Us <ArrowRight />
             </Link>

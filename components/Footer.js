@@ -1,3 +1,4 @@
+import { CertificationBadge } from "./Certification";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -25,12 +26,15 @@ export default function Footer() {
     <footer id="footer">
       <div className="wrap">
         <div className="footer-head">
-          <Link href="/" className="footer-brand">
-            <Image src="/logo.jpeg" alt="" width={70} height={70} />
-            <span>
-              Gaytri <span>Logistics</span>
-            </span>
-          </Link>
+          <div>
+            <Link href="/" className="footer-brand">
+              <Image src="/logo.jpeg" alt="" width={70} height={70} />
+              <span>
+                Gaytri <span>Logistics</span>
+              </span>
+            </Link>
+            <CertificationBadge compact />
+          </div>
           <div className="footer-route" aria-hidden="true">
             <Truck size={30} strokeWidth={1.6} />
           </div>
