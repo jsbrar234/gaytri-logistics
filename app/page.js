@@ -1,5 +1,5 @@
 import { business, origin, pageMetadata, StructuredData } from "./seo";
-import { testimonialDrafts } from "../components/testimonialDrafts";
+import { clientTestimonials } from "../components/clientTestimonials";
 import { CertificationBadge } from "../components/Certification";
 import Testimonials from "../components/Testimonials";
 import Clients from "../components/Clients";
@@ -134,9 +134,7 @@ export default function Home() {
       </section>
       <WhyUs />
       <Clients />
-      {process.env.NODE_ENV === "development" && (
-        <Testimonials samples={testimonialDrafts} />
-      )}
+      <Testimonials testimonials={clientTestimonials} />
     </>
   );
 }

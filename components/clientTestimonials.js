@@ -1,5 +1,4 @@
-// Proposed copy for client review. Keep these drafts out of production.
-export const testimonialDrafts = [
+export const clientTestimonials = [
   {
     company: "Rasi Seeds Pvt. Ltd.",
     logo: "rasi.png",

@@ -26,14 +26,14 @@ function TestimonialTitle() {
   );
 }
 
-export function TestimonialGrid({ samples }) {
+export function TestimonialGrid({ testimonials }) {
   return (
     <section className="wrap section testimonials" aria-labelledby="testimonials-title">
       <TestimonialTitle />
       <div className="testimonial-grid">
-        {samples.map((sample) => (
-          <figure key={sample.company}>
-            <TestimonialContent {...sample} />
+        {testimonials.map((testimonial) => (
+          <figure key={testimonial.company}>
+            <TestimonialContent {...testimonial} />
           </figure>
         ))}
       </div>
@@ -41,11 +41,11 @@ export function TestimonialGrid({ samples }) {
   );
 }
 
-export default function Testimonials({ samples }) {
+export default function Testimonials({ testimonials }) {
   // Keep keys continuous across the last-to-first boundary.
   const [position, setPosition] = useState(0);
   const current =
-    ((position % samples.length) + samples.length) % samples.length;
+    ((position % testimonials.length) + testimonials.length) % testimonials.length;
   const start = useRef(null);
   function move(step) {
     setPosition((value) => value + step);
@@ -80,8 +80,8 @@ export default function Testimonials({ samples }) {
         }}
       >
         {[-2, -1, 0, 1, 2].map((offset) => {
-          const sample =
-            samples[(current + offset + samples.length) % samples.length];
+          const testimonial =
+            testimonials[(current + offset + testimonials.length) % testimonials.length];
           return (
             <figure
               key={position + offset}
@@ -89,7 +89,7 @@ export default function Testimonials({ samples }) {
               className={offset === 0 ? "is-current" : undefined}
               aria-hidden={offset !== 0}
             >
-              <TestimonialContent {...sample} />
+              <TestimonialContent {...testimonial} />
             </figure>
           );
         })}
@@ -98,7 +98,7 @@ export default function Testimonials({ samples }) {
         <button aria-label="Previous testimonial" onClick={() => move(-1)}>
           <ArrowLeft />
         </button>
-        {samples.map(({ company }, index) => (
+        {testimonials.map(({ company }, index) => (
           <button
             className="slide-dot"
             key={company}
@@ -107,8 +107,8 @@ export default function Testimonials({ samples }) {
             onClick={() => {
               const distance = index - current;
               move(
-                Math.abs(distance) > samples.length / 2
-                  ? distance - Math.sign(distance) * samples.length
+                Math.abs(distance) > testimonials.length / 2
+                  ? distance - Math.sign(distance) * testimonials.length
                   : distance,
               );
             }}

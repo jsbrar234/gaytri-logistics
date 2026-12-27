@@ -1,6 +1,6 @@
 import { pageMetadata } from "../seo";
 import { TestimonialGrid } from "../../components/Testimonials";
-import { testimonialDrafts } from "../../components/testimonialDrafts";
+import { clientTestimonials } from "../../components/clientTestimonials";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Warehouse, PackageCheck, Truck } from "lucide-react";
 import Clients from "../../components/Clients";
@@ -60,9 +60,7 @@ export default function OurClients() {
   return (
     <>
       <Clients standalone />
-      {process.env.NODE_ENV === "development" && (
-        <TestimonialGrid samples={testimonialDrafts} />
-      )}
+      <TestimonialGrid testimonials={clientTestimonials} />
       <section className="wrap section">
         <div className="eyebrow">Client services</div>
         <h2>From stock receipt to dealer dispatch</h2>
