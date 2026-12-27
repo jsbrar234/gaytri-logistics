@@ -72,6 +72,25 @@ export default function Home() {
         <h2>Our Services</h2>
         <ServiceCards />
       </section>
+      <section className="wrap section pickup-gallery" aria-label="Pickup truck photos">
+        <div>
+          {[
+            ["front", "Front of the Gaytri Logistics pickup"],
+            ["right", "Right side of the pickup with its enclosed cargo box"],
+            ["left", "Gaytri Logistics logo on the left side of the truck"],
+            ["rear", "Yellow rear cargo doors with locking bars"],
+          ].map(([view, alt]) => (
+            <Image
+              key={view}
+              className={view}
+              src={`/pickup-${view}.jpeg`}
+              width={1200}
+              height={1600}
+              alt={alt}
+            />
+          ))}
+        </div>
+      </section>
       <section
         id="get-started"
         className="home-cta"
