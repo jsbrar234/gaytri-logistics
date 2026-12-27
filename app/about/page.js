@@ -200,7 +200,7 @@ export default function About() {
                 {question}
                 <ChevronDown size={20} aria-hidden="true" />
               </summary>
-              <p>{answer}</p>
+              <div className="answer"><p>{answer}</p></div>
             </details>
           ))}
         </div>

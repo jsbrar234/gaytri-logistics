@@ -89,7 +89,7 @@ export default function OurClients() {
             {questions.map(([question, answer]) => (
               <details key={question}>
                 <summary>{question} <ChevronDown size={20} aria-hidden="true" /></summary>
-                <p>{answer}</p>
+                <div className="answer"><p>{answer}</p></div>
               </details>
             ))}
           </div>

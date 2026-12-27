@@ -117,7 +117,7 @@ export default async function Detail({ params }) {
                 {question}
                 <ChevronDown size={20} />
               </summary>
-              <p>{answer}</p>
+              <div className="answer"><p>{answer}</p></div>
             </details>
           ))}
         </div>

@@ -600,9 +600,6 @@ article:has(a:hover) {
 #contact {
   min-height: calc(100vh - 190px);
 }
-html {
-  scroll-behavior: auto;
-}
 
 .home-cta {
   background: linear-gradient(115deg, var(--blue), #07386c);
@@ -1029,5 +1026,31 @@ footer .footer-brand:hover {
 @media (max-width: 680px) {
   .testimonial-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details summary svg {
+    transition: transform 240ms ease;
+  }
+
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 280ms ease,
+        opacity 220ms ease,
+        content-visibility 280ms allow-discrete;
+    }
+    details[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    details > .answer {
+      min-height: 0;
+      overflow: hidden;
+    }
   }
 }

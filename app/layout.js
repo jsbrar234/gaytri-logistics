@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function Layout({ children }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" data-scroll-behavior="smooth">
       <body id="top">
         <Header />
         <main>{children}</main>

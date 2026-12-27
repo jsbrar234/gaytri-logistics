@@ -143,7 +143,7 @@ export default function WhyUs() {
                 {title}
                 <ChevronDown size={21} aria-hidden="true" />
               </summary>
-              <p>{text}</p>
+              <div className="answer"><p>{text}</p></div>
             </details>
           ))}
         </div>
