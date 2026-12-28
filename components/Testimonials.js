@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Pause, Play, Quote } from "lucide-react";
 
 function TestimonialContent({ company, logo, quote }) {
   return (
@@ -49,6 +49,24 @@ export default function Testimonials({ testimonials }) {
   const current =
     ((position % testimonials.length) + testimonials.length) % testimonials.length;
   const start = useRef(null);
+  const [paused, setPaused] = useState(true);
+  const [reading, setReading] = useState(false);
+  const playing = !paused && !reading && testimonials.length > 1;
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setPaused(motion.matches);
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
+    return () => motion.removeEventListener("change", syncMotion);
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => setPosition((value) => value + 1), 3000);
+    return () => window.clearTimeout(timer);
+  }, [playing, position]);
+
   function move(step) {
     setPosition((value) => value + step);
   }
@@ -60,6 +78,7 @@ export default function Testimonials({ testimonials }) {
       aria-roledescription="carousel"
       aria-labelledby="testimonials-title"
       onKeyDown={(event) => {
+        if (event.key.startsWith("Arrow")) setPaused(true);
         if (event.key === "ArrowLeft") move(-1);
         if (event.key === "ArrowRight") move(1);
       }}
@@ -67,12 +86,19 @@ export default function Testimonials({ testimonials }) {
       <TestimonialTitle />
       <div
         className="slides"
-        aria-live="polite"
+        aria-live={playing ? "off" : "polite"}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") setReading(true);
+        }}
+        onPointerLeave={() => setReading(false)}
         aria-atomic="true"
         onTouchStart={(event) => {
+          setReading(true);
           start.current = event.touches.length === 1 ? event.touches[0] : null;
         }}
+        onTouchCancel={() => setReading(false)}
         onTouchEnd={(event) => {
+          setReading(false);
           if (!start.current) return;
           const end = event.changedTouches[0];
           const dx = end.clientX - start.current.clientX;
@@ -96,7 +122,18 @@ export default function Testimonials({ testimonials }) {
           );
         })}
       </div>
-      <div className="slide-controls">
+      <div
+        className="slide-controls"
+        onFocus={(event) => {
+          if (event.target.matches(":focus-visible")) setPaused(true);
+        }}
+      >
+        <button
+          aria-label={paused ? "Play testimonials" : "Pause testimonials"}
+          onClick={() => setPaused((value) => !value)}
+        >
+          {paused ? <Play size={18} /> : <Pause size={18} />}
+        </button>
         <button aria-label="Previous testimonial" onClick={() => move(-1)}>
           <ArrowLeft />
         </button>

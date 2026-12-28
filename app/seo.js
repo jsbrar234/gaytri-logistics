@@ -51,7 +51,7 @@ export const business = {
   geo: { "@type": "GeoCoordinates", latitude: 29.2056914, longitude: 75.682911 },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "K.P. Complex, 4th Mile Stone, Sirsa Road",
+    streetAddress: "K.P. Complex, 4th Mile Stone, Behind Jio Petrol Pump, Sirsa Road",
     addressLocality: "Hisar",
     addressRegion: "Haryana",
     postalCode: "125001",
