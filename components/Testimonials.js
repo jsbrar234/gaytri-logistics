@@ -10,7 +10,9 @@ function TestimonialContent({ company, logo, quote }) {
       <Quote size={34} aria-hidden="true" />
       <blockquote>{quote}</blockquote>
       <figcaption>
-        <Image src={`/clients/${logo}`} alt="" width={76} height={52} />
+        <span className="client-logo">
+          <Image src={`/clients/${logo}`} alt="" width={76} height={52} />
+        </span>
         <strong>{company}</strong>
       </figcaption>
     </>

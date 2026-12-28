@@ -7,6 +7,13 @@ const clients = [
   ["Patil Biotech Pvt. Ltd.", "patil.svg"],
   ["Siri Seeds India Pvt. Ltd.", "siri-hd.webp"],
   ["Shri Bioseed Genetics", "bioseed.jpeg"],
+  ["BASF India Ltd.", "basf.svg"],
+  ["Hemani Industries Ltd.", "hemani.png"],
+  ["Innofert Agri Solutions LLP", "innofert.jpg"],
+  ["Arqivo Crop Solution Pvt. Ltd.", "arqivo.avif"],
+  ["Swana Agro India Ltd.", "swana.webp"],
+  ["Plantix Agritech India Pvt. Ltd.", "plantix.svg"],
+  ["Chemley Agritech Pvt. Ltd.", "chemley.svg"],
 ];
 
 export default function Clients({ standalone = false }) {
@@ -18,7 +25,9 @@ export default function Clients({ standalone = false }) {
         <ul>
           {clients.map(([name, logo]) => (
             <li key={name}>
-              <Image src={`/clients/${logo}`} alt="" width={180} height={100} />
+              <span className="client-logo">
+                <Image src={`/clients/${logo}`} alt="" width={180} height={100} />
+              </span>
               <strong>{name}</strong>
             </li>
           ))}

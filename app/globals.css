@@ -729,10 +729,31 @@ article:has(a:hover) {
   border: 1px solid #dce5ef;
   border-radius: 12px;
 }
-#clients img {
+#clients .client-logo {
   width: min(100%, 180px);
   height: clamp(80px, 12vw, 100px);
+  overflow: hidden;
+}
+.client-logo img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+}
+.client-logo img[src$="/basf.svg"] {
+  background: #004a96;
+  padding: 12px;
+  border-radius: 4px;
+  object-position: center;
+}
+.client-logo img[src$="/arqivo.avif"] {
+  /* Show the transparent logo region of the 3392 x 927 landscape banner. */
+  position: relative;
+  width: 269.206%;
+  max-width: none;
+  height: auto;
+  top: 50%;
+  transform: translate(-31.545%, -37.76%);
+  clip-path: inset(21.58% 31.3% 46.06% 31.545%);
 }
 #clients strong {
   font-size: clamp(14px, 1.5vw, 17px);
@@ -810,9 +831,11 @@ article:has(a:hover) {
   border-top: 1px solid #8196b24d;
   font-size: 14px;
 }
-.testimonials figcaption img {
+.testimonials figcaption .client-logo {
+  width: 76px;
+  height: 52px;
+  overflow: hidden;
   flex: none;
-  object-fit: contain;
   padding: 5px;
   background: white;
   border-radius: 8px;
@@ -1060,4 +1083,25 @@ footer .footer-brand:hover {
   color: var(--blue);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.testimonials .client-logo img[src$="/basf.svg"] {
+  padding: 4px;
+}
+@media (max-width: 600px) {
+  .slide-controls {
+    flex-wrap: wrap;
+  }
+  .slide-controls .slide-dot {
+    width: 24px;
+    padding: 0;
+  }
+  .slide-controls button:not(.slide-dot) {
+    order: 1;
+    margin: 0 8px;
+  }
+  .slide-controls::after {
+    content: "";
+    flex-basis: 100%;
+  }
 }
